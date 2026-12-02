@@ -1,0 +1,221 @@
+{
+  "about": "Demo content for the collection: Iwaoi (岩老), a fishing hamlet in Mashike, Hokkaido, on the coast between Mashike and Ofuyu. Stories with source.type 'document' are taken from Mashike Town's published history and cite the printed page; 'check' is a phrase from that page, used to verify the citation. Stories with source.type 'invented' are told by invented people and were written for the demo. Load with: POST /api/gather/admin/import (admin token).",
+  "envelopes": [
+    {
+      "key": "iwaoi",
+      "name": "Iwaoi (岩老), a fishing hamlet",
+      "scale": "village",
+      "place": "Iwaoi, Mashike, Hokkaido",
+      "audience": "public",
+      "invented": true,
+      "note": "A small fishing hamlet on the cliff coast between Mashike and Ofuyu."
+    },
+    {
+      "key": "kakuki",
+      "parent": "iwaoi",
+      "name": "Kakuki island and the Iwaoi harbour",
+      "scale": "place",
+      "place": "Iwaoi, Mashike, Hokkaido",
+      "audience": "public",
+      "invented": true,
+      "note": "A rock island about 100 m offshore, joined to the breakwater so that it shelters the harbour."
+    },
+    {
+      "key": "school",
+      "parent": "iwaoi",
+      "name": "Iwaoi School",
+      "scale": "building",
+      "place": "Iwaoi, Mashike, Hokkaido",
+      "audience": "public",
+      "invented": true,
+      "note": "The hamlet's school, from 1897 until it closed in 1987."
+    },
+    {
+      "key": "clipping",
+      "parent": "iwaoi",
+      "name": "A newspaper photo from the 1956 Olympic homecoming",
+      "scale": "keepsake",
+      "place": "Iwaoi, Mashike, Hokkaido",
+      "audience": "public",
+      "invented": true,
+      "note": "An invented keepsake: a cut-out newspaper photograph pinned inside a cupboard door."
+    }
+  ],
+  "observations": [
+    {
+      "envelope": "iwaoi", "kind": "event", "stratum": "lived", "when": "1978", "evidence": "later-account", "role": "community-authority",
+      "claim": "Telephones in Iwaoi and Ofuyu were switched to automatic dialling in 1978, the last places in Hokkaido to change over.",
+      "quote": "雄冬・岩老地区電話自動化（道内最終）",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 2", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=5" },
+      "check": { "page": 2, "text": "電話自動化（道内最終）" }
+    },
+    {
+      "envelope": "iwaoi", "kind": "event", "stratum": "present", "when": "October 2000", "evidence": "later-account", "role": "community-authority",
+      "claim": "In October 2000 Iwaoi and Ofuyu were chosen as model districts to try out sorting household rubbish into '7 plus 1' kinds, before the whole town began in April 2001.",
+      "quote": "モデル地区（岩老・雄冬）を指定し、「７プラス１種類」の分別収集の試行が開始された",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 71", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=74" },
+      "check": { "page": 71, "text": "モデル地区（岩老・雄冬）" }
+    },
+    {
+      "envelope": "iwaoi", "kind": "use", "stratum": "lived", "when": "summers, 1950s", "evidence": "later-account", "role": "witness",
+      "speaker": "Hasegawa Fumi (invented), born 1931, fisherman's wife",
+      "claim": "In summer the women went out on the rocks at low tide with a box glass to look through the water, and took sea urchin and abalone with a long hooked pole. You could tell whose family had been out by the shells drying behind the houses.",
+      "quote": "夏の引き潮には箱メガネで海をのぞいて、ウニやアワビを竿で採ったもんだよ。",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "iwaoi", "kind": "contact", "stratum": "lived", "when": "before 1978", "evidence": "later-account", "role": "witness",
+      "speaker": "Hasegawa Fumi (invented), born 1931, fisherman's wife",
+      "claim": "Before the phones went automatic, every call went through the operator, and she knew the operator's voice better than some of her neighbours'. When dialling came in, she missed being asked how the weather was out at sea.",
+      "quote": "交換手さんの声は、近所の人の声よりよく知ってたね。",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "iwaoi", "kind": "use", "stratum": "present", "when": "2000", "evidence": "later-account", "role": "witness",
+      "speaker": "Matsumoto Kenji (invented), born 1950, worked on the boats and later for the town",
+      "claim": "When the rubbish sorting trial began, people argued for weeks about which bag things went in. His mother painted the eight kinds in big letters on boards by the collection point, and they were still there years later.",
+      "quote": "分別が始まったとき、母が八種類を大きな字で板に書いて、ごみ置き場に立てたんだ。",
+      "actors": ["his mother"],
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "iwaoi", "kind": "event", "stratum": "lived", "when": "late 1960s", "evidence": "later-account", "role": "witness",
+      "speaker": "Matsumoto Kenji (invented), born 1950, worked on the boats and later for the town",
+      "claim": "Most of the boys he grew up with left after middle school, for Sapporo, Otaru or Honshu. He stayed because his father's boat needed two people.",
+      "quote": "同級生の男はほとんど中学を出たら札幌や小樽、内地へ出ていった。",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "iwaoi", "kind": "absence", "stratum": "present", "when": "now", "evidence": "none", "role": "witness",
+      "speaker": "Matsumoto Kenji (invented), born 1950, worked on the boats and later for the town",
+      "claim": "How many houses in Iwaoi are still lived in all year. He counts lit windows from the road in winter, but some families come back only in summer.",
+      "absenceCause": "never-collected", "absenceNote": "The town's figures are for Mashike as a whole, not for the hamlet.",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+
+    {
+      "envelope": "kakuki", "kind": "making", "stratum": "made", "when": "1951–1953", "evidence": "later-account", "role": "community-authority",
+      "claim": "Iwaoi was designated a class 1 fishing port in 1951, and work on the harbour began in 1953.",
+      "quote": "昭和２６年（１９５１年）に第１種漁港に指定されました。",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), pp. 2, 54", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=57" },
+      "check": { "page": 54, "text": "第１種漁港に指定" }
+    },
+    {
+      "envelope": "kakuki", "kind": "appearance", "stratum": "present", "when": "", "evidence": "later-account", "role": "community-authority",
+      "claim": "Kakuki island, a rock about 100 m from the shore, is joined to the breakwater and works as a natural breakwater for the harbour. After the herring ended, the harbour was used to land flounder, octopus, sea urchin and abalone.",
+      "quote": "カクキの島が防波堤とつながって天然の防波堤の役割を果たしている",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 54", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=57" },
+      "check": { "page": 54, "text": "天然の防波堤" }
+    },
+    {
+      "envelope": "kakuki", "kind": "event", "stratum": "present", "when": "2008", "evidence": "later-account", "role": "community-authority",
+      "claim": "Weathering opened cracks in the island's rock, and from 2008 loose rock was removed to keep the harbour safe.",
+      "quote": "平成２０年（２００８年）から岩盤の除去工事が行われ",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 54", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=57" },
+      "check": { "page": 54, "text": "岩盤の除去工事" }
+    },
+    {
+      "envelope": "kakuki", "kind": "use", "stratum": "lived", "when": "1960s", "evidence": "later-account", "role": "witness",
+      "speaker": "Matsumoto Kenji (invented), born 1950, worked on the boats and later for the town",
+      "claim": "As boys they climbed Kakuki island from the breakwater and fished for rockfish off the far side, where the adults could not see them from the houses. Everyone got caught sooner or later.",
+      "quote": "カクキの向こう側なら、家から大人に見えないと思ってた。結局みんなばれたけどね。",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "kakuki", "kind": "meaning", "stratum": "present", "when": "2008", "evidence": "later-account", "role": "witness",
+      "speaker": "Matsumoto Kenji (invented), born 1950, worked on the boats and later for the town",
+      "claim": "When the loose rock was taken off the island, it looked smaller to him, though the engineers said it was only the cracked surface. He took a piece home and keeps it by the door.",
+      "quote": "工事のあと、島が小さくなった気がしてね。かけらを一つ持って帰って、玄関に置いてある。",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "kakuki", "kind": "absence", "stratum": "present", "when": "now", "evidence": "none", "role": "witness",
+      "speaker": "Hasegawa Fumi (invented), born 1931, fisherman's wife",
+      "claim": "Why the island is called Kakuki. Her husband's father said it was named after a fishing family's mark, but she never learned which family.",
+      "absenceCause": "never-collected", "absenceNote": "A question for the town history group or the fishing cooperative.",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+
+    {
+      "envelope": "school", "kind": "making", "stratum": "made", "when": "1897–1916", "evidence": "later-account", "role": "community-authority",
+      "claim": "The school began in 1897 as a branch of Iwao Elementary School, became independent in 1901, moved into a rebuilt schoolhouse in 1915 and took the name Iwaoi Elementary School in 1916.",
+      "quote": "岩尾尋常小学校分教場として創立",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 61", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=64" },
+      "check": { "page": 61, "text": "岩老尋常小学校と改称" }
+    },
+    {
+      "envelope": "school", "kind": "use", "stratum": "lived", "when": "1933", "evidence": "later-account", "role": "community-authority",
+      "claim": "In 1933 the school began serving lunch to every pupil.",
+      "quote": "全校児童の学校給食を実施",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 61", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=64" },
+      "check": { "page": 61, "text": "全校児童の学校給食" }
+    },
+    {
+      "envelope": "school", "kind": "event", "stratum": "present", "when": "1987", "evidence": "later-account", "role": "community-authority",
+      "claim": "Iwaoi Elementary and Junior High School closed in 1987, and its pupils moved to the school in Ofuyu, which itself closed in 2002.",
+      "quote": "閉校（雄冬小中学校へ編入）",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 61", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=64" },
+      "check": { "page": 61, "text": "閉校（雄冬小中学校へ編入）" }
+    },
+    {
+      "envelope": "school", "kind": "use", "stratum": "lived", "when": "winters, about 1940", "evidence": "later-account", "role": "witness",
+      "speaker": "Hasegawa Fumi (invented), born 1931, fisherman's wife",
+      "claim": "In winter the school lunch was miso soup kept hot on the stove in the classroom, and the children brought their own rice. The smell of the stove drying wet mittens is what she remembers most.",
+      "quote": "冬は教室のストーブで味噌汁を温めてね。濡れた手袋の乾くにおいが、いちばん覚えてる。",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "school", "kind": "event", "stratum": "present", "when": "spring 1987", "evidence": "later-account", "role": "witness",
+      "speaker": "Oda Michiko (invented), born 1975, in the last class at Iwaoi",
+      "claim": "She was one of four pupils left when the school closed. From the next April they went to school in Ofuyu, and the four of them doubled the size of her new class.",
+      "quote": "閉校のとき残っていたのは四人。雄冬の学校へ移ったら、私たちのおかげで学年の人数が倍になった。",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "school", "kind": "absence", "stratum": "present", "when": "now", "evidence": "none", "role": "witness",
+      "speaker": "Oda Michiko (invented), born 1975, in the last class at Iwaoi",
+      "claim": "What happened to the school's hand bell and the class photographs that hung in the hallway.",
+      "absenceCause": "lost", "absenceNote": "She thinks they went to the town office or to the school in Ofuyu, but nobody she has asked knows.",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+
+    {
+      "envelope": "clipping", "kind": "contact", "stratum": "lived", "when": "about 1951–1956", "evidence": "later-account", "role": "community-authority",
+      "claim": "Matsue Kikuya, who ran the sulphur mine at Iwaoi and had been the first captain of the Chuo University wrestling club, took on two Mashike High School pupils, Ikeda Mitsuo and Satō Yoshi, who had taught themselves wrestling on tatami in a gym storeroom. He entered them in competitions; both went on to Chuo University.",
+      "quote": "岩老の硫黄鉱山を経営する松江喜久弥が現れました。",
+      "actors": ["Matsue Kikuya", "Ikeda Mitsuo", "Satō Yoshi"],
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 78", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=81" },
+      "check": { "page": 78, "text": "岩老の硫黄鉱山を経営する松江喜久弥" }
+    },
+    {
+      "envelope": "clipping", "kind": "event", "stratum": "lived", "when": "23 December 1956", "evidence": "later-account", "role": "community-authority",
+      "claim": "At the 1956 Melbourne Olympics Ikeda Mitsuo won the welterweight wrestling. On 23 December, in light snow, crowds of townspeople filled the square in front of Mashike station to welcome the wrestlers home. It had been a poor herring year, and the town history says their success gave people great courage.",
+      "quote": "１２月２３日、小雪の中を大勢の町民が駅前広場を埋めて帰国を歓迎しました。",
+      "actors": ["Ikeda Mitsuo"],
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 78", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=81" },
+      "check": { "page": 78, "text": "鰊凶漁で地域全体" }
+    },
+    {
+      "envelope": "clipping", "kind": "event", "stratum": "lived", "when": "23 December 1956", "evidence": "later-account", "role": "witness",
+      "speaker": "Matsumoto Kenji (invented), born 1950, worked on the boats and later for the town",
+      "claim": "He was six. His father carried him on his shoulders in the crowd at the station so he could see the wrestlers, and he remembers the snow more than the faces.",
+      "quote": "六つのとき、親父の肩車で駅前に行った。選手の顔より、雪のほうを覚えてる。",
+      "actors": ["his father"],
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "clipping", "kind": "inheritance", "stratum": "made", "when": "December 1956", "evidence": "later-account", "role": "descendant",
+      "speaker": "Matsumoto Kenji (invented), born 1950, worked on the boats and later for the town",
+      "claim": "His father cut the photograph of the homecoming out of the newspaper and pinned it inside the cupboard door. When the house was cleared, Kenji took the clipping, pin holes and all.",
+      "quote": "親父が新聞の写真を切り抜いて、押し入れの戸の裏に貼ってた。家を片付けたとき、それだけは持ってきた。",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "clipping", "kind": "absence", "stratum": "present", "when": "now", "evidence": "none", "role": "descendant",
+      "speaker": "Matsumoto Kenji (invented), born 1950, worked on the boats and later for the town",
+      "claim": "Which newspaper the photograph came from, and on what date; the edge with the masthead was cut off.",
+      "absenceCause": "lost", "absenceNote": "A library's newspaper archive for late December 1956 could settle it.",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    }
+  ]
+}
