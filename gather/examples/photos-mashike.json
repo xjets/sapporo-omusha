@@ -1,0 +1,138 @@
+{
+  "about": "Openly licensed photographs from Wikimedia Commons for the Mashike example entries. 'envelope' is the name of the entry they belong to; the first photo of an entry becomes its tile. Load with: node tools/load-example-photos.mjs <site> gather/examples/photos-mashike.json --go",
+  "photos": [
+    {
+      "envelope": "A Mashike station ticket, 1982",
+      "commons": "増毛駅記念切符.JPG",
+      "caption": "A real Mashike station platform ticket from August 2008, shown in place of the invented 1982 ticket.",
+      "date": "2008-08-14",
+      "author": "Captain76",
+      "license": "Public domain"
+    },
+    {
+      "envelope": "A Mashike station ticket, 1982",
+      "commons": "Mashike Station platform.jpg",
+      "caption": "The platform at Mashike, the end of the line, July 2015.",
+      "date": "2015-07-31",
+      "author": "Yasu",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "envelope": "The waiting room at Mashike station",
+      "commons": "JR Hokkaido Mashike Station interior.jpg",
+      "caption": "Inside Mashike station, with glass fishing floats and photographs on the walls, July 2015.",
+      "date": "2015-07-31",
+      "author": "Yasu",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "envelope": "The waiting room at Mashike station",
+      "commons": "増毛 Mashike 2008 (2940493668).jpg",
+      "caption": "Coming in to Mashike by train, September 2008.",
+      "date": "2008-09-12",
+      "author": "Go Ikeda",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "envelope": "An unopened bottle of Ginpu sake",
+      "commons": "Kunimare Brewing.JPG",
+      "caption": "The Kunimare sake brewery in Mashike, October 2007.",
+      "date": "2007-10-01",
+      "author": "100yen",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "envelope": "Mashike Itsukushima Shrine",
+      "commons": "Mashike Itsukushima shrine.JPG",
+      "caption": "Mashike Itsukushima Shrine, with its stone torii and guardian dogs, October 2007.",
+      "date": "2007-10-01",
+      "author": "100yen",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "envelope": "Eijū-chō",
+      "commons": "Remains of First Battery of Akita at Mashike.jpg",
+      "caption": "Marker for the site of the Akita domain's first battery in Mashike, October 2016.",
+      "date": "2016-10-15",
+      "author": "禁樹なずな",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "envelope": "The coast road to Rumoi",
+      "commons": "Shokan Kaigan.jpg",
+      "caption": "The Sea of Japan coast near Shokan Beach, Mashike, May 2005.",
+      "date": "2005-05-03",
+      "author": "saname777",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "envelope": "Ofuyu (雄冬), a fishing village",
+      "commons": "Monument to Telephone Automation of Hokkaido.jpg",
+      "caption": "The monument marking where Hokkaido's telephone automation was completed, May 2023.",
+      "date": "2023-05-04",
+      "author": "禁樹なずな",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "envelope": "Mashike Elementary School",
+      "commons": "Old Mashike Elementary School.jpg",
+      "caption": "The 1936 wooden school building on the hill, October 2016, after the school had moved.",
+      "date": "2016-10-15",
+      "author": "禁樹なずな",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "envelope": "Mashike Elementary School",
+      "commons": "Mashike Town Mashike Elementary School.jpg",
+      "caption": "The new Mashike Elementary School building, October 2016.",
+      "date": "2016-10-15",
+      "author": "禁樹なずな",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "envelope": "The Iwao hot spring",
+      "commons": "Iwao spa Attamaru.JPG",
+      "caption": "The Iwao hot spring building, Attamāru, July 2011.",
+      "date": "2011-07-01",
+      "author": "Soica2001",
+      "license": "Public domain"
+    },
+    {
+      "envelope": "The three firebreak streets",
+      "commons": "Zero point of streets in Mashike Town.jpg",
+      "caption": "Mashike town's road origin marker (増毛町道路元標), October 2016.",
+      "date": "2016-10-15",
+      "author": "禁樹なずな",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "envelope": "The Mashike herring grounds",
+      "commons": "Herring fishing boat.jpg",
+      "caption": "A herring fishing boat (wakubune), preserved at the Historical Village of Hokkaido in Sapporo, July 2023. Not from Mashike; shown for the kind of boat.",
+      "date": "2023-07-20",
+      "author": "タクナワン",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "envelope": "The Mashike herring grounds",
+      "commons": "Warehouse for herring\"rouka\".jpg",
+      "caption": "A herring storehouse (rōka), preserved at the Historical Village of Hokkaido in Sapporo, July 2023. Not from Mashike.",
+      "date": "2023-07-20",
+      "author": "タクナワン",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ]
+}

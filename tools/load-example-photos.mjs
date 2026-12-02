@@ -1,7 +1,7 @@
 // Adds the openly licensed example photographs in gather/examples/photos.json to their entries on a running site.
 // Each photo is fetched from Wikimedia Commons (1920 px for the entry, 960 px for the collection tile) and uploaded
 // with its author, licence and source page. Needs the admin token, because only an admin can attach a credit.
-//   node tools/load-example-photos.mjs <site url> [--go]      (without --go it only lists what it would do)
+//   node tools/load-example-photos.mjs <site url> [list.json] [--go]   (without --go it only lists what it would do)
 // The token is read from UPLOAD_TOKEN, or from .env.deploy.
 import fs from 'node:fs';
 
@@ -10,7 +10,8 @@ if (!site) { console.error('usage: node tools/load-example-photos.mjs <site url>
 const token = process.env.UPLOAD_TOKEN || (fs.existsSync('.env.deploy') && fs.readFileSync('.env.deploy', 'utf8').match(/^UPLOAD_TOKEN=["']?([^"'\r\n]+)/m)?.[1]);
 if (!token) { console.error('No UPLOAD_TOKEN.'); process.exit(1); }
 const UA = { 'user-agent': 'MemoryEnvelopesDemo/1.0 (example photo loader)' };
-const { photos } = JSON.parse(fs.readFileSync('gather/examples/photos.json', 'utf8'));
+const list = process.argv.find((a) => a.endsWith('.json')) || 'gather/examples/photos.json'; // another list can be named
+const { photos } = JSON.parse(fs.readFileSync(list, 'utf8'));
 const envelopes = await (await fetch(`${site}/api/gather/envelopes`)).json();
 
 // Commons gives the file page, and a resized copy at any width.
@@ -38,14 +39,18 @@ const bytes = async (url) => {
   throw new Error(`could not fetch ${url}`);
 };
 
+const held = new Set(); // entries whose earlier photo failed: their later photos wait, so the first photo stays the tile
 for (const p of photos) {
   const env = envelopes.find((e) => e.name === p.envelope), ii = info.get(`File:${p.commons.replace(/_/g, ' ')}`);
   if (!env || !ii) { console.log('SKIP', p.commons, !env ? '(no such entry)' : '(not on Commons)'); continue; }
+  if (held.has(env.id)) { console.log('LATER', p.commons, '(an earlier photo of this entry failed)'); continue; }
   const name = `${p.commons.replace(/\.[^.]+$/, '').replace(/[^\w.-]+/g, '_').slice(0, 80)}.jpg`;
   const has = (await (await fetch(`${site}/api/gather/envelope?id=${env.id}`)).json()).forms?.some((x) => x.name === name);
   if (has) { console.log('already there', p.commons); continue; } // safe to run again
   if (!go) { console.log('would add', p.commons, '->', env.name); continue; }
-  const full = await bytes(sized(ii, 1920)), small = await bytes(sized(ii, 960));
+  let full, small;
+  try { full = await bytes(sized(ii, 1920)); small = await bytes(sized(ii, 960)); }
+  catch (err) { console.log('FAIL', p.commons, err.message, '- run again later'); held.add(env.id); continue; }
   const q = new URLSearchParams({ envelope: env.id, kind: 'photo', name, caption: p.caption, date: p.date, by: p.author, audience: 'public',
     credit: p.author, license: p.license, licenseUrl: p.licenseUrl || '', sourceUrl: ii.descriptionurl });
   const r = await fetch(`${site}/api/gather/upload?${q}`, { method: 'PUT', headers: { 'content-type': 'image/jpeg', 'x-upload-token': token }, body: full });
