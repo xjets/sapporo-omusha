@@ -76,6 +76,7 @@
   .seg button { border: 0; background: transparent; min-height: 32px; padding: 3px 12px; font-size: 13px; color: var(--soft); border-radius: 10px; }
   .seg button[aria-pressed=true] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(30,45,60,.15); }
   .obs { border-radius: 16px; background: var(--tint); border: 1px solid var(--line); border-left: 6px solid var(--time-b); padding: 12px 14px; display: grid; gap: 7px; grid-template-columns: minmax(0, 1fr); }
+  .credit { font-size: 12px; color: var(--soft); padding: 3px 10px; border-radius: 999px; } .credit a { color: inherit; }
   .invented-note { margin: 14px 0 4px; padding: 12px 16px; border-radius: 14px; background: var(--absence-b); color: var(--text, #1d2730); border: 1px dashed var(--absence); display: grid; gap: 4px; font-size: 14.5px; line-height: 1.5; }
   .invented-note b { font-size: 15px; }
   .src { font-size: 12.5px; color: var(--soft); margin-top: 6px; line-height: 1.45; } .src a { color: inherit; }
@@ -111,7 +112,7 @@ const S = {
     versions: "Ways to see it", noForms: "No picture, scan or model yet.", descriptions: "What has been told", noObs: "Nothing has been told yet.", noObsPublic: "Nothing told here is public.",
     shown: "Shown in", original: "As told", translated: (l) => (l === "ja" ? "Japanese" : "English"), machine: "machine translation", unknown: "Unknown", earlier: (n) => `corrected ${n}×`, download: "Download the file", cannotShow: "This file type cannot be shown here yet.",
     openDiorama: "Open the interactive diorama", dioramaPlace: "Hokkaido Museum, Sapporo", dioramaKind: "museum diorama", featured: "museum partner example",
-    invented: "invented example", cited: (n) => `${n} cited from records`, inventedStory: "invented memory", published: "published record",
+    invented: "invented example", cited: (n) => `${n} cited from records`, inventedStory: "invented memory", published: "published record", photoBy: "Photo:", photoSource: "via Wikimedia Commons",
     inventedHead: "An invented example, set in a real place",
     inventedBody: "The people in this entry and their memories were made up for the demo. Stories marked with a source come from the town's published history, cited by page; everything else is fiction.",
     srcDoc: "Source:", srcInvented: (who) => `Told by ${who || "an invented person"}, an invented person. Not a real interview.`,
@@ -127,7 +128,7 @@ const S = {
     versions: "見かた", noForms: "写真・スキャン・モデルはまだありません。", descriptions: "語られたこと", noObs: "まだ何も語られていません。", noObsPublic: "一般公開のお話はありません。",
     shown: "表示", original: "語られたまま", translated: (l) => (l === "ja" ? "日本語" : "英語"), machine: "機械翻訳", unknown: "不明", earlier: (n) => `訂正 ${n}回`, download: "ファイルをダウンロード", cannotShow: "この形式はまだここで表示できません。",
     openDiorama: "ジオラマを操作して見る", dioramaPlace: "北海道博物館（札幌）", dioramaKind: "博物館のジオラマ", featured: "博物館との連携例",
-    invented: "創作の例", cited: (n) => `記録から引用 ${n}件`, inventedStory: "創作の記憶", published: "刊行された記録",
+    invented: "創作の例", cited: (n) => `記録から引用 ${n}件`, inventedStory: "創作の記憶", published: "刊行された記録", photoBy: "写真：", photoSource: "ウィキメディア・コモンズより",
     inventedHead: "実在の場所を舞台にした創作の例です",
     inventedBody: "この項目の人物とその記憶は、デモのために作ったものです。出典が記された話は町が発行した歴史資料からの引用（ページ付き）で、それ以外はすべて創作です。",
     srcDoc: "出典：", srcInvented: (who) => `語り手：${who || "架空の人物"}（架空の人物です。実際の聞き取りではありません）`,
@@ -344,6 +345,15 @@ function showForm(stage, f) {
   note.append(el("span", `basis ${f.basis}`, `${t("basis")[f.basis]} · ${t("basisNote")[f.basis]}`));
   const cap = f.tr && !ORIGINAL ? f.tr.caption : f.caption; const more = [cap, f.captured?.date].filter(Boolean).join(" · ");
   if (more) note.append(el("span", "chip", more));
+  if (f.credit?.author) { // whose picture it is, under which licence, and where it came from
+    const c = el("span", "credit", `${t("photoBy")} ${f.credit.author}`);
+    if (f.credit.license) {
+      c.append(", ");
+      if (f.credit.licenseUrl) { const a = el("a", "", f.credit.license); a.href = f.credit.licenseUrl; a.target = "_blank"; a.rel = "noopener"; c.append(a); } else c.append(f.credit.license);
+    }
+    if (f.credit.sourceUrl) { c.append(", "); const a = el("a", "", t("photoSource")); a.href = f.credit.sourceUrl; a.target = "_blank"; a.rel = "noopener"; c.append(a); }
+    note.append(c);
+  }
   stage.append(note);
 }
 function stopSplat() { if (!splat) return; splat.stop = true; splat.renderer?.dispose(); splat = null; }

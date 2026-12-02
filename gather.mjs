@@ -340,6 +340,12 @@ export function createGather({ ROOT, s3, sendJson, readJson, mimeOf, isAdmin = (
       protocol: { audience: GATHER_ENUMS.audience.includes(q.get('audience')) ? q.get('audience') : envelope.audience || 'family' },
       createdAt: new Date().toISOString(),
     };
+    // A picture from someone else (an openly licensed photo, say) carries its author, licence and source.
+    // Only an admin can attach a credit, so an ordinary upload cannot claim one.
+    if (q.get('credit') && isAdmin(req)) {
+      const url = (v) => (/^https:\/\//.test(s(v, 400)) ? s(v, 400) : '');
+      form.credit = { author: s(q.get('credit'), 160), license: s(q.get('license'), 60), licenseUrl: url(q.get('licenseUrl')), sourceUrl: url(q.get('sourceUrl')) };
+    }
     await append(KEYS.forms, [form]);
     return sendJson(res, 201, form);
   }
