@@ -251,6 +251,7 @@ export function createGather({ ROOT, s3, sendJson, readJson, mimeOf, isAdmin = (
       const obs = currentOf(observations.filter((o) => o.envelope === e.id)), fs = forms.filter((x) => x.envelope === e.id);
       const other = langOf(e.name) !== lang && tr.get(e.id);
       return { id: e.id, name: e.name, place: e.place || '', scale: e.scale, parent: e.parent || '', audience: e.audience, createdAt: e.createdAt, lang: langOf(e.name),
+        invented: !!e.invented, documented: obs.filter((o) => o.source?.type === 'document').length,
         tr: other ? { name: other[0], place: other[1] } : null,
         observations: obs.length, publicObservations: obs.filter((o) => o.protocol?.audience === 'public').length,
         thumb: fs.find((x) => x.kind === 'photo')?.file || '', thumbPublic: fs.find((x) => x.kind === 'photo' && x.protocol?.audience === 'public')?.file || '',
@@ -402,6 +403,35 @@ export function createGather({ ROOT, s3, sendJson, readJson, mimeOf, isAdmin = (
     if (route.startsWith('admin/')) { // needs the upload token (x-upload-token)
       if (!isAdmin(req)) return sendJson(res, 403, { error: 'Admin token required.' });
       if (route === 'admin/check' && req.method === 'GET') return sendJson(res, 200, { ok: true });
+      // Demo content written by the team: entries marked as invented examples, and stories whose source is either a
+      // published document (cited, with page) or an invented person. Only an admin can mark anything this way, so an
+      // ordinary upload can never pass itself off as documented or hide that it was made up.
+      if (route === 'admin/import' && req.method === 'POST') {
+        const b = await readJson(req, 500000);
+        const known = await liveEnvelopes(), made = new Map(), envs = [], obsOut = [], errors = [];
+        for (const x of Array.isArray(b.envelopes) ? b.envelopes.slice(0, 40) : []) {
+          const env = { id: newId('env'), name: s(x.name, 160), scale: s(x.scale, 40), place: s(x.place, 160), note: s(x.note, 1200),
+            audience: GATHER_ENUMS.audience.includes(x.audience) ? x.audience : 'public', invented: x.invented === true,
+            inventedNote: s(x.inventedNote, 600), createdBy: 'demo import', createdAt: new Date().toISOString() };
+          const parent = made.get(x.parent)?.id || known.find((e) => e.id === x.parent)?.id; if (parent) env.parent = parent;
+          if (!env.name || !GATHER_ENUMS.scale.includes(env.scale) || !x.key) { errors.push(`envelope ${x.key || env.name}`); continue; }
+          made.set(x.key, env); envs.push(env);
+        }
+        for (const o of Array.isArray(b.observations) ? b.observations.slice(0, 400) : []) {
+          const env = made.get(o.envelope) || known.find((e) => e.id === o.envelope);
+          const type = o.source?.type, ref = s(o.source?.ref, 400);
+          if (!env || !['document', 'invented'].includes(type) || !ref) { errors.push(`source or envelope: "${s(o.claim, 40)}"`); continue; }
+          const { errors: bad, out } = cleanObservation(o, { envelope: env.id, speaker: s(o.speaker, 120), audience: env.audience, mode: 'self', lang: o.lang }, []);
+          if (bad.length) { errors.push(`${bad.join(', ')}: "${s(o.claim, 40)}"`); continue; }
+          out.source = { type, ref, ...(s(o.source.url, 400) && { url: s(o.source.url, 400) }) };
+          out.via = 'import'; out.author = 'demo import'; out.status = type === 'document' ? 'cited' : 'invented';
+          if (type === 'document') out.speaker = ref;
+          obsOut.push(out);
+        }
+        if (errors.length) return sendJson(res, 400, { error: 'Nothing saved.', errors });
+        await append(KEYS.envelopes, [...envs].reverse()); await append(KEYS.observations, obsOut); // newest is shown first, so the file order is kept
+        return sendJson(res, 201, { envelopes: envs.map((e) => ({ id: e.id, name: e.name })), observations: obsOut.length });
+      }
       if (route === 'admin/delete' && req.method === 'POST') {
         const id = s((await readJson(req)).id, 80);
         if (!(await liveEnvelopes()).some((e) => e.id === id)) return sendJson(res, 404, { error: 'Unknown envelope.' });

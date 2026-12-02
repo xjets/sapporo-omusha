@@ -76,6 +76,9 @@
   .seg button { border: 0; background: transparent; min-height: 32px; padding: 3px 12px; font-size: 13px; color: var(--soft); border-radius: 10px; }
   .seg button[aria-pressed=true] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(30,45,60,.15); }
   .obs { border-radius: 16px; background: var(--tint); border: 1px solid var(--line); border-left: 6px solid var(--time-b); padding: 12px 14px; display: grid; gap: 7px; grid-template-columns: minmax(0, 1fr); }
+  .invented-note { margin: 14px 0 4px; padding: 12px 16px; border-radius: 14px; background: var(--absence-b); color: var(--text, #1d2730); border: 1px dashed var(--absence); display: grid; gap: 4px; font-size: 14.5px; line-height: 1.5; }
+  .invented-note b { font-size: 15px; }
+  .src { font-size: 12.5px; color: var(--soft); margin-top: 6px; line-height: 1.45; } .src a { color: inherit; }
   .obs.absence { border-left-color: var(--absence-b); border-style: dashed; border-left-style: solid; }
   .obs .claim { font-size: 1.07em; } .obs .orig { color: var(--soft); font-size: .9em; border-left: 3px solid var(--line); padding-left: 10px; overflow-wrap: anywhere; }
 </style>
@@ -108,6 +111,10 @@ const S = {
     versions: "Ways to see it", noForms: "No picture, scan or model yet.", descriptions: "What has been told", noObs: "Nothing has been told yet.", noObsPublic: "Nothing told here is public.",
     shown: "Shown in", original: "As told", translated: (l) => (l === "ja" ? "Japanese" : "English"), machine: "machine translation", unknown: "Unknown", earlier: (n) => `corrected ${n}×`, download: "Download the file", cannotShow: "This file type cannot be shown here yet.",
     openDiorama: "Open the interactive diorama", dioramaPlace: "Hokkaido Museum, Sapporo", dioramaKind: "museum diorama", featured: "museum partner example",
+    invented: "invented example", cited: (n) => `${n} cited from records`, inventedStory: "invented memory", published: "published record",
+    inventedHead: "An invented example, set in a real place",
+    inventedBody: "The people in this entry and their memories were made up for the demo. Stories marked with a source come from the town's published history, cited by page; everything else is fiction.",
+    srcDoc: "Source:", srcInvented: (who) => `Told by ${who || "an invented person"}, an invented person. Not a real interview.`,
     splatLoading: "Loading the 3D capture…", splatFail: "The 3D capture could not be shown on this device.",
     form: { photo: "Photograph", splat: "3D capture (splat)", scan: "Scanned model", reconstruction: "Placeholder model" }, basis: { recorded: "Recorded ●●●", symbolic: "Symbolic ●○○" },
     basisNote: { recorded: "captured from the real thing", symbolic: "AI-made stand-in, not a record" },
@@ -120,6 +127,10 @@ const S = {
     versions: "見かた", noForms: "写真・スキャン・モデルはまだありません。", descriptions: "語られたこと", noObs: "まだ何も語られていません。", noObsPublic: "一般公開のお話はありません。",
     shown: "表示", original: "語られたまま", translated: (l) => (l === "ja" ? "日本語" : "英語"), machine: "機械翻訳", unknown: "不明", earlier: (n) => `訂正 ${n}回`, download: "ファイルをダウンロード", cannotShow: "この形式はまだここで表示できません。",
     openDiorama: "ジオラマを操作して見る", dioramaPlace: "北海道博物館（札幌）", dioramaKind: "博物館のジオラマ", featured: "博物館との連携例",
+    invented: "創作の例", cited: (n) => `記録から引用 ${n}件`, inventedStory: "創作の記憶", published: "刊行された記録",
+    inventedHead: "実在の場所を舞台にした創作の例です",
+    inventedBody: "この項目の人物とその記憶は、デモのために作ったものです。出典が記された話は町が発行した歴史資料からの引用（ページ付き）で、それ以外はすべて創作です。",
+    srcDoc: "出典：", srcInvented: (who) => `語り手：${who || "架空の人物"}（架空の人物です。実際の聞き取りではありません）`,
     splatLoading: "3Dキャプチャを読み込み中…", splatFail: "この端末では3Dキャプチャを表示できませんでした。",
     form: { photo: "写真", splat: "3Dキャプチャ（スプラット）", scan: "スキャンしたモデル", reconstruction: "仮のモデル" }, basis: { recorded: "実写 ●●●", symbolic: "象徴 ●○○" },
     basisNote: { recorded: "実物から記録したもの", symbolic: "AIで作った代役。記録ではありません" },
@@ -204,6 +215,8 @@ async function showGrid() {
     for (const k of e.forms) chip(chips, t("form")[k], "form");
     if (!PUBLIC) chip(chips, label(e.audience), "protocol", true);
     if (e.featured) chip(chips, t("featured"), "evidence", true);
+    if (e.invented) chip(chips, t("invented"), "absence", true);
+    if (e.documented) chip(chips, t("cited")(e.documented), "evidence");
     body.append(chips); tile.append(pic, body);
     tile.addEventListener("click", () => { location.hash = e.id; });
     grid.append(tile);
@@ -237,6 +250,11 @@ function renderItem() {
     bar.append(lab, seg);
   }
   main.append(bar);
+  if (e.invented) { // the people and their memories in this entry were made up for the demo; the cited history is real
+    const n = el("div", "invented-note");
+    n.append(el("b", "", t("inventedHead")), el("span", "", t("inventedBody")));
+    main.append(n);
+  }
 
   const wrap = el("div", "item");
   // Left: the object, in each of its versions
@@ -294,12 +312,22 @@ function renderItem() {
       const chips = el("div", "chips");
       const when = useTr ? o.tr.when : o.when; if (when) chip(chips, when, "time", true);
       chip(chips, label(o.kind), o.kind === "absence" ? "absence" : "types", true);
-      chip(chips, label(o.evidence), "evidence"); chip(chips, label(o.standing?.role), "evidence", true);
+      if (o.source?.type === "document") chip(chips, t("published"), "evidence"); // cited from a published record, not a memory
+      else { chip(chips, label(o.evidence), "evidence"); chip(chips, label(o.standing?.role), "evidence", true); }
       for (const a of (useTr ? o.tr.actors : o.actors) || []) if (a) chip(chips, a, "actors");
       if (!PUBLIC) chip(chips, label(o.protocol?.audience), "protocol", true);
       if (useTr) chip(chips, t("machine"), "absence");
       if (o.earlier) chip(chips, t("earlier")(o.earlier));
-      c.append(chips); right.append(c);
+      if (o.source?.type === "invented") chip(chips, t("inventedStory"), "absence", true);
+      c.append(chips);
+      if (o.source?.type === "document" || o.source?.type === "invented") { // where this comes from: a cited page, or an invented teller
+        const src = el("div", `src ${o.source.type}`), lead = o.source.type === "document" ? t("srcDoc") : t("srcInvented")(o.speaker);
+        src.append(el("span", "", lead + " "));
+        if (o.source.type === "document" && o.source.url) { const a = el("a", "", o.source.ref); a.href = o.source.url; a.target = "_blank"; a.rel = "noopener"; src.append(a); }
+        else if (o.source.type === "document") src.append(el("span", "", o.source.ref));
+        c.append(src);
+      }
+      right.append(c);
     }
   }
   wrap.append(left, right); main.append(wrap);

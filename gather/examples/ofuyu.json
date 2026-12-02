@@ -1,0 +1,263 @@
+{
+  "about": "Demo content for the collection: Ofuyu (雄冬), a fishing hamlet in Mashike, Hokkaido. Stories with source.type 'document' are taken from Mashike Town's published history and cite the printed page; 'check' is a phrase from that page, used to verify the citation. Stories with source.type 'invented' are told by invented people and were written for the demo. Load with: POST /api/gather/admin/import (admin token).",
+  "envelopes": [
+    {
+      "key": "ofuyu",
+      "name": "Ofuyu (雄冬), a fishing village",
+      "scale": "village",
+      "place": "Ofuyu, Mashike, Hokkaido",
+      "audience": "public",
+      "invented": true,
+      "note": "A hamlet under the cliffs south of Mashike, reached only by sea until the road came in 1981."
+    },
+    {
+      "key": "ticket",
+      "parent": "ofuyu",
+      "name": "A ticket for the Ofuyu-maru ferry",
+      "scale": "keepsake",
+      "place": "Ofuyu, Mashike, Hokkaido",
+      "audience": "public",
+      "invented": true,
+      "note": "An invented keepsake: a ferry ticket kept in a tea tin."
+    },
+    {
+      "key": "school",
+      "parent": "ofuyu",
+      "name": "Ofuyu School",
+      "scale": "building",
+      "place": "Ofuyu, Mashike, Hokkaido",
+      "audience": "public",
+      "invented": true,
+      "note": "The village school, from 1892 until it closed in 2002."
+    },
+    {
+      "key": "herring",
+      "name": "The Mashike herring grounds",
+      "scale": "place",
+      "place": "Mashike, Hokkaido",
+      "audience": "public",
+      "invented": false,
+      "note": "Everything in this entry is cited from Mashike Town's published history. No invented memories."
+    }
+  ],
+  "observations": [
+    {
+      "envelope": "ofuyu", "kind": "event", "stratum": "lived", "when": "1965–1974", "evidence": "later-account", "role": "community-authority",
+      "claim": "In the 1960s and early 1970s Ofuyu was a settlement of about 100 households on a narrow strip under the cliffs, 26 km by sea from Mashike port. One ferry a day, the Ofuyu-maru (80 tonnes), was how residents came and went.",
+      "quote": "雄冬は増毛港から海路２６㎞の断崖が迫る狭隘な地に開けた１００戸ほどの集落でした。",
+      "actors": ["Ofuyu-maru"],
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 41", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=44" },
+      "check": { "page": 41, "text": "１００戸ほどの集落" }
+    },
+    {
+      "envelope": "ofuyu", "kind": "event", "stratum": "lived", "when": "1957", "evidence": "later-account", "role": "community-authority",
+      "claim": "In 1957 the Mashike–Ofuyu ferry passed to Ofuyu Kaiun, a company with its head office in Ofuyu and only Ofuyu residents as shareholders. The town history calls it a 'one village, one company', rare in Hokkaido at the time.",
+      "quote": "雄冬地区住民のみが株主で当時道内でも珍しい一村一会社でありました。",
+      "actors": ["Ofuyu Kaiun"],
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), pp. 48–49", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=51" },
+      "check": { "page": [48, 49], "text": "一村一会社" }
+    },
+    {
+      "envelope": "ofuyu", "kind": "event", "stratum": "lived", "when": "1970", "evidence": "later-account", "role": "community-authority",
+      "claim": "After NHK broadcast the programme 'Dōhoku no Mado' in 1970, visitors came in crowds: more than 10,000 in a summer, so the ferry ran two return trips a day.",
+      "quote": "夏場には１万人を超える観光客を雄冬へ輸送する",
+      "actors": ["NHK"],
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 43", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=46" },
+      "check": { "page": 43, "text": "道北の窓" }
+    },
+    {
+      "envelope": "ofuyu", "kind": "event", "stratum": "lived", "when": "1978", "evidence": "later-account", "role": "community-authority",
+      "claim": "Telephones in Ofuyu and Iwaoi were switched to automatic dialling in 1978, the last places in Hokkaido to change over.",
+      "quote": "雄冬・岩老地区電話自動化（道内最終）",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 2", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=5" },
+      "check": { "page": 2, "text": "電話自動化（道内最終）" }
+    },
+    {
+      "envelope": "ofuyu", "kind": "event", "stratum": "lived", "when": "1981–1983", "evidence": "later-account", "role": "community-authority",
+      "claim": "National Route 231, planned for more than 70 years and long a 'phantom road' that existed only on maps, opened all the way to Sapporo in November 1981. Forty days later a landslide wrecked the Cape Ofuyu tunnel; the road reopened in December 1983.",
+      "quote": "わずか４０日後に大規模な崩壊性地滑りが雄冬岬トンネルを襲い",
+      "actors": ["Route 231"],
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 49", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=52" },
+      "check": { "page": 49, "text": "幻の国道" }
+    },
+    {
+      "envelope": "ofuyu", "kind": "meaning", "stratum": "present", "when": "1990", "evidence": "later-account", "role": "community-authority",
+      "claim": "Ofuyu kagura, the village's shrine dance, was designated an intangible cultural property of Mashike Town in 1990.",
+      "quote": "増毛厳島神社本殿と雄冬神楽が町文化財に指定されました。",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 16", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=19" },
+      "check": { "page": 16, "text": "雄冬神楽が町文化財" }
+    },
+    {
+      "envelope": "ofuyu", "kind": "use", "stratum": "lived", "when": "summers, early 1970s", "evidence": "later-account", "role": "witness",
+      "speaker": "Tamura Sachiko (invented), born 1944, ran the shop by the landing",
+      "claim": "In the busy summers the ferry brought more young travellers with rucksacks than the village had beds for. Families let out rooms, people slept in the meeting hall, and the shop had sold all its bread by noon.",
+      "quote": "夏は船が来るたびにリュックの学生さんがどっと降りてきてね。泊める所が足りなくて、どこの家も部屋を貸したもんです。",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "ofuyu", "kind": "event", "stratum": "lived", "when": "winters, 1960s–1970s", "evidence": "later-account", "role": "witness",
+      "speaker": "Kudō Isamu (invented), born 1938, fisherman",
+      "claim": "In winter the boat often could not run. When the sea stayed rough for days, the village lived on what it had in store, and households lent each other rice and kerosene until the boat came again.",
+      "quote": "冬は時化（しけ）で何日も船が来ない。米も灯油も、足りない家には貸し借りしてしのいだ。",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "ofuyu", "kind": "contact", "stratum": "lived", "when": "November 1981", "evidence": "later-account", "role": "witness",
+      "speaker": "Kudō Isamu (invented), born 1938, fisherman",
+      "claim": "When the road opened he drove to Sapporo the same week, just to see that he could. Forty days later the tunnel came down and it was the boat again for two more years.",
+      "quote": "道が通った週に、ただ行けるか確かめたくて札幌まで走ったよ。",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "ofuyu", "kind": "absence", "stratum": "present", "when": "now", "evidence": "none", "role": "descendant",
+      "speaker": "Sasaki Yuki (invented), born 1979, one of the last pupils",
+      "claim": "Who lives in her family's old house now, or whether anyone does.",
+      "absenceCause": "lost", "absenceNote": "Her family left for Sapporo after the school closed; she has not been back since her grandmother's funeral.",
+      "quote": "祖母の家に今だれが住んでいるのか、住んでいないのかも、もう分からない。",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+
+    {
+      "envelope": "ticket", "kind": "event", "stratum": "made", "when": "1933", "evidence": "later-account", "role": "community-authority",
+      "claim": "Hanada Naotarō opened a regular Mashike–Ofuyu sea route in 1933.",
+      "quote": "昭和８年（１９３３年）より花田直太郎が増毛・雄冬間の定期航路を開きました。",
+      "actors": ["Hanada Naotarō"],
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 48", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=51" },
+      "check": { "page": [48, 49], "text": "花田直太郎" }
+    },
+    {
+      "envelope": "ticket", "kind": "use", "stratum": "lived", "when": "1957–1992", "evidence": "later-account", "role": "community-authority",
+      "claim": "The ferry normally made one return trip a day, two in July and August. In winter many days' sailings were cancelled, which weighed heavily on daily life in the village.",
+      "quote": "冬季間は欠航となる日も多く、地域住民の生活にも大きな影響を及ぼす",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 52", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=55" },
+      "check": { "page": 52, "text": "冬季間は欠航" }
+    },
+    {
+      "envelope": "ticket", "kind": "event", "stratum": "lived", "when": "30 April 1992", "evidence": "later-account", "role": "community-authority",
+      "claim": "The Ofuyu sea route, which had carried the residents and supported their lives, ended on 30 April 1992, ahead of year-round traffic on Route 231.",
+      "quote": "平成４年（１９９２年）４月３０日をもって雄冬地区住民の足となり、生活を支えた雄冬航路は",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 52", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=55" },
+      "check": { "page": 52, "text": "４月３０日をもって" }
+    },
+    {
+      "envelope": "ticket", "kind": "inheritance", "stratum": "made", "when": "April 1992", "evidence": "later-account", "role": "descendant",
+      "speaker": "Tamura Sachiko (invented), born 1944, ran the shop by the landing",
+      "claim": "In the ferry's last week her mother bought one more ticket that she never used, and kept it in the tea tin on the shop counter. Sachiko still has the tin.",
+      "quote": "最後の週に母が乗らない切符を一枚買って、店のお茶の缶にしまったの。缶はいまも私が持っています。",
+      "actors": ["her mother"],
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "ticket", "kind": "absence", "stratum": "present", "when": "now", "evidence": "none", "role": "descendant",
+      "speaker": "Tamura Sachiko (invented), born 1944, ran the shop by the landing",
+      "claim": "What the ticket cost, and whether the price is printed on it; the print has faded.",
+      "absenceCause": "lost", "absenceNote": "No photograph of the ticket has been added yet.",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+
+    {
+      "envelope": "school", "kind": "making", "stratum": "made", "when": "1892", "evidence": "later-account", "role": "community-authority",
+      "claim": "Schooling in Ofuyu began in 1892, in a corner of a Shin Buddhist (Ōtani-ha) preaching hall; it later became a branch of Iwao Elementary School.",
+      "quote": "真宗大谷派説教場の一隅で教育の場を仮設し",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 60", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=63" },
+      "check": { "page": 60, "text": "真宗大谷派説教場" }
+    },
+    {
+      "envelope": "school", "kind": "meaning", "stratum": "lived", "when": "1993", "evidence": "later-account", "role": "community-authority",
+      "claim": "In 1993 the school received a Citizen of the Year award for publishing the 'Ofuyu Shimbun' over many years and for what it gave the community.",
+      "quote": "「雄冬新聞」の永年の発行と地域への貢献に対し、シチズン・オブ・ザ・イヤー賞受賞",
+      "actors": ["Ofuyu Shimbun"],
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 61", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=64" },
+      "check": { "page": [60, 61], "text": "シチズン・オブ・ザ・イヤー" }
+    },
+    {
+      "envelope": "school", "kind": "event", "stratum": "present", "when": "2002", "evidence": "later-account", "role": "community-authority",
+      "claim": "Ofuyu Elementary and Junior High School closed in 2002; its pupils moved to the elementary and junior high schools in Mashike.",
+      "quote": "閉校（増毛小学校、増毛中学校へ編入）",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 61", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=64" },
+      "check": { "page": [60, 61], "text": "閉校（増毛小学校、増毛中学校へ編入）" }
+    },
+    {
+      "envelope": "school", "kind": "use", "stratum": "lived", "when": "about 1990", "evidence": "later-account", "role": "witness",
+      "speaker": "Sasaki Yuki (invented), born 1979, one of the last pupils",
+      "claim": "In her class there were three children. Each of them wrote for the Ofuyu Shimbun; her first piece was about her grandfather mending nets on the beach.",
+      "quote": "同級生は三人。雄冬新聞に初めて書いたのは、浜で網を直すおじいちゃんのことでした。",
+      "actors": ["her grandfather"],
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "school", "kind": "event", "stratum": "present", "when": "March 2002", "evidence": "later-account", "role": "witness",
+      "speaker": "Sasaki Yuki (invented), born 1979, one of the last pupils",
+      "claim": "She came back for the closing ceremony from her first job in Sapporo. More former pupils came than there had been children in the school for twenty years, and the gym was too small.",
+      "quote": "閉校式には、二十年分の在校生より多い卒業生が集まって、体育館に入りきらなかった。",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+    {
+      "envelope": "school", "kind": "absence", "stratum": "present", "when": "now", "evidence": "none", "role": "witness",
+      "speaker": "Sasaki Yuki (invented), born 1979, one of the last pupils",
+      "claim": "Where the back numbers of the Ofuyu Shimbun went when the school closed, and whether a full set survives anywhere.",
+      "absenceCause": "never-collected", "absenceNote": "She kept none of her own copies. The town or the school board may know.",
+      "source": { "type": "invented", "ref": "Invented for the Memory Envelopes demo. Not a real person or interview." }
+    },
+
+    {
+      "envelope": "herring", "kind": "use", "stratum": "lived", "when": "mid-Edo period to about 1955", "evidence": "later-account", "role": "community-authority",
+      "claim": "For about 200 years, from the mid-Edo period when Murayama Denbei opened the Mashike trading post until about 1955, Mashike lived on herring.",
+      "quote": "江戸中期から村山伝兵衛がマシケ場所を開いて以来、昭和３０年（１９５５年）頃までの２００年間、鰊漁に依存してきました。",
+      "actors": ["Murayama Denbei"],
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 20", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=23" },
+      "check": { "page": 20, "text": "村山伝兵衛がマシケ場所" }
+    },
+    {
+      "envelope": "herring", "kind": "event", "stratum": "lived", "when": "1884–1897", "evidence": "later-account", "role": "community-authority",
+      "claim": "Mashike's herring catch was about 25,600 tonnes in 1884, about 40,600 tonnes in 1890 and about 25,900 tonnes in 1897. The town history credits the jump to a change from the old gyōsei-ami to the kaku-ami box net.",
+      "quote": "建網が行成網から角網に代わっていったことによるものです。",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 18", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=21" },
+      "check": { "page": 18, "text": "約４０，６００ｔ" }
+    },
+    {
+      "envelope": "herring", "kind": "event", "stratum": "lived", "when": "1949", "evidence": "later-account", "role": "community-authority",
+      "claim": "1949 brought a large spring herring catch along the Japan Sea coast. The town history calls it the last of the herring booms on that coast.",
+      "quote": "日本海沿岸の鰊景気の最後",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 11", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=14" },
+      "check": { "page": 11, "text": "鰊景気の最後" }
+    },
+    {
+      "envelope": "herring", "kind": "event", "stratum": "lived", "when": "1952–1958", "evidence": "later-account", "role": "community-authority",
+      "claim": "After the war the herring catch peaked in 1952, fell sharply from about 1954, and after 1958 no herring were caught at all.",
+      "quote": "昭和３３年（１９５８年）を最後に全く獲れなくなりました。",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 20", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=23" },
+      "check": { "page": 20, "text": "全く獲れなくなりました" }
+    },
+    {
+      "envelope": "herring", "kind": "event", "stratum": "lived", "when": "1961", "evidence": "later-account", "role": "community-authority",
+      "claim": "In 1961 the Mashike herring set-net association, founded by the town's net owners in 1919, voted to dissolve itself. Reporters attended the meeting. The town history marks this as the end of herring fishing in Mashike.",
+      "quote": "ここに増毛の歴史の中で様々な関わりをみせてきました鰊漁は終焉を迎えました。",
+      "actors": ["Mashike herring set-net association"],
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 20", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=23" },
+      "check": { "page": 20, "text": "鰊漁は終焉を迎え" }
+    },
+    {
+      "envelope": "herring", "kind": "use", "stratum": "lived", "when": "1951–1976", "evidence": "later-account", "role": "community-authority",
+      "claim": "Boats turned to shrimp from 1951 and to walleye pollock from 1956. Pollock fell away after catches by northern trawlers drove prices down in the late 1960s: 11 boats in 1973, 3 in 1975, and only 1 in 1976.",
+      "quote": "昭和５１年（１９７６年）には１隻が操業するのみとなりました。",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), pp. 20–23", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=23" },
+      "check": { "page": [22, 23], "text": "１隻が操業するのみ" }
+    },
+    {
+      "envelope": "herring", "kind": "absence", "stratum": "present", "when": "after 1987", "evidence": "none", "role": "community-authority",
+      "claim": "Pollock catches in Mashike after 1987: from then on they were no longer recorded as figures.",
+      "absenceCause": "never-collected", "absenceNote": "The catch was 1,863 t in 1970 and under 10 t by 1980.",
+      "quote": "昭和６２年（１９８７年）以降は数値として記録されなくなりました。",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛の歴史を振り返る History of Mashike (2011), p. 23", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/history_of_mashike/pdf/history_of_mashike.pdf#page=26" },
+      "check": { "page": [22, 23], "text": "数値として記録されなくなりました" }
+    },
+    {
+      "envelope": "herring", "kind": "event", "stratum": "present", "when": "1955–2010", "evidence": "later-account", "role": "community-authority",
+      "claim": "Mashike's population peaked at 16,768 in 1955 and had fallen to 5,078, about a third, by 2010.",
+      "quote": "昭和 30（1955）年の総人口 16,768 人をピークに減少傾向が続いており",
+      "source": { "type": "document", "ref": "Mashike Town, 増毛町人口ビジョン (2016), p. 1", "url": "https://www.town.mashike.hokkaido.jp/menu/kakuka/kikakuzaisei/sogosennryaku/pdf/jinnkou_vision.pdf#page=3" },
+      "check": { "doc": "vision", "page": 1, "text": "16,768" }
+    }
+  ]
+}
