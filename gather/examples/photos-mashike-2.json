@@ -1,0 +1,115 @@
+{
+  "about": "Openly licensed stand-in photographs from Wikimedia Commons for the Mashike entries that had none. Most are not of Mashike; each caption says what and where the photo really is. The first photo of an entry becomes its tile. Load with: node tools/load-example-photos.mjs <site> gather/examples/photos-mashike-2.json --go",
+  "photos": [
+    {
+      "envelope": "Shokanzawa, the apple valley",
+      "commons": "Mashike Mountains (NNE side) 2009-04-08.jpg",
+      "caption": "The Mashike mountains, which rise behind the Shokanzawa orchards, April 2009.",
+      "date": "2009-04-08",
+      "author": "wakimasa",
+      "license": "Public domain"
+    },
+    {
+      "envelope": "A wooden apple-picking ladder",
+      "commons": "Plukken van appels op kwekerij de Olmenhorst in Abbenes, Bestanddeelnr 254-5341.jpg",
+      "caption": "Picking apples from a ladder, Abbenes, the Netherlands, October 1946. Not from Mashike; shown for the kind of ladder.",
+      "date": "1946-10-03",
+      "author": "Willem van de Poll",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "envelope": "A one-gō measuring box",
+      "commons": "Masu, One-Gō measure.jpg",
+      "caption": "A wooden one-gō masu, the same kind of measure as the invented keepsake, 2009.",
+      "date": "2009-10-31",
+      "author": "Namazu-tron",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "envelope": "A scallop shell from the first trial",
+      "commons": "Sarufutsu hotate.JPG",
+      "caption": "Hokkaido scallops at Sarufutsu, August 2008. Not from Mashike.",
+      "date": "2008-08-05",
+      "author": "Opqr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "envelope": "The scallop-farming study group",
+      "commons": "Scallop aquaculture display Asamushi Aquarium.jpg",
+      "caption": "A display of hanging scallop culture at the Asamushi Aquarium, Aomori, 2017. Not from Mashike; shown for the method.",
+      "date": "2017-08-05",
+      "author": "KQuhen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "envelope": "The Mashike fire brigade",
+      "commons": "Chizu Fire Brigade.jpg",
+      "caption": "A village fire brigade, Chizu, Tottori, before 1945. Not from Mashike; shown for the kind of brigade.",
+      "date": "before 1945",
+      "author": "智頭消防団 (Chizu fire brigade)",
+      "license": "Public domain"
+    },
+    {
+      "envelope": "A dented fire bucket",
+      "commons": "Bucket brigade in fire drill of Tonarigumi, The neighborhood mutual-aid association, 1941 Japan.jpg",
+      "caption": "A neighbourhood bucket-brigade fire drill, Japan, 1941. Not from Mashike.",
+      "date": "1941",
+      "author": "梅本忠男 (Umemoto Tadao)",
+      "license": "Public domain"
+    },
+    {
+      "envelope": "A dented fire bucket",
+      "commons": "1850 Fire Bucket.JPG",
+      "caption": "An old painted fire bucket. Not from Japan; shown for the object.",
+      "date": "2008-10-31",
+      "author": "Unknown",
+      "license": "Public domain"
+    },
+    {
+      "envelope": "A race number from the Rumoi–Mashike marathon",
+      "commons": "Marathon Runners - Biei - Hokkaido - Japan (48028560131).jpg",
+      "caption": "Runners in a country marathon at Biei, Hokkaido, June 2019. Not the Rumoi–Mashike race.",
+      "date": "2019-06-09",
+      "author": "Adam Jones",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    {
+      "envelope": "A bunk at the Shokanbetsu Youth Hostel",
+      "commons": "Toro YH 2011.JPG",
+      "caption": "A Hokkaido youth hostel, Toro, July 2011. Not the Shokanbetsu hostel.",
+      "date": "2011-07-22",
+      "author": "Soica2001",
+      "license": "Public domain"
+    },
+    {
+      "envelope": "A bunk at the Shokanbetsu Youth Hostel",
+      "commons": "Bunk Bed Accommodation in Wilderhope Manor Youth Hostel - geograph.org.uk - 7505444.jpg",
+      "caption": "Youth hostel bunks, England, May 2023. Shown for the kind of room.",
+      "date": "2023-05-12",
+      "author": "Jeff Buck",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    {
+      "envelope": "The Mashike ice works",
+      "commons": "Ice cutting crew at work - NARA - 285733.jpg",
+      "caption": "Cutting ice from frozen water, United States, about 1935. Not from Mashike; shown for how ice was cut before factories.",
+      "date": "c. 1935",
+      "author": "Unknown (US National Archives)",
+      "license": "Public domain"
+    },
+    {
+      "envelope": "The Mashike ice works",
+      "commons": "1916 ice machine 01.jpg",
+      "caption": "An ice-making machine of 1916, the era when Mashike began making its ice in a factory.",
+      "date": "1916",
+      "author": "Northwest Ice Machine Co.",
+      "license": "Public domain"
+    }
+  ]
+}

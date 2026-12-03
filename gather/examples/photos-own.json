@@ -1,0 +1,23 @@
+{
+  "about": "Openly licensed stand-in photographs from Wikimedia Commons for two entries made while testing. Load with: node tools/load-example-photos.mjs <site> gather/examples/photos-own.json --go",
+  "photos": [
+    {
+      "envelope": "Carved family stamp",
+      "commons": "Ivory carver of seal of Japan (1915 by Elstner Hilton).jpg",
+      "caption": "A seal carver at work in Japan, 1915. Shown for how family seals were cut.",
+      "date": "1915",
+      "author": "Elstner Hilton",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "envelope": "Grandmother",
+      "commons": "余市川 - panoramio.jpg",
+      "caption": "The Yoichi River, Yoichi, August 2013.",
+      "date": "2013-08-26",
+      "author": "heriheri",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  ]
+}
